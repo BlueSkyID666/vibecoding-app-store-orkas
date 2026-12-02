@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch {}
+  </script>
+  <title>vibe — Vibecoding 应用与游戏商店</title>
+  <meta name="description" content="收录用 Vibecoding 打造的网页应用与独立小游戏，即点即玩，支持 GitHub Pages 一键发布。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <nav class="nav-left" aria-label="主导航">
+        <a href="#" class="brand-mark" aria-label="vibe 首页">
+          <svg class="brand-svg" viewBox="0 0 112 42" fill="none" aria-hidden="true">
+            <path d="M8 13 L18 32 L28 13" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="40" cy="9" r="2.4" fill="#ff6e00" />
+            <path d="M40 16 V32" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" />
+            <path d="M55 8 V32" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" />
+            <circle cx="63.5" cy="23.5" r="8.5" stroke="currentColor" stroke-width="3.6" />
+            <path d="M84 23.5 H101 A8.5 8.5 0 1 0 98.5 30" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" />
+          </svg>
+        </a>
+        <a href="#store" class="nav-link">应用商店</a>
+        <a href="#submit" class="nav-link">提交作品</a>
+      </nav>
+
+      <div class="nav-right">
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="切换明暗主题">
+          <span class="theme-icon-light" aria-hidden="true">浅色</span>
+          <span class="theme-icon-dark" aria-hidden="true">深色</span>
+          <span class="sr-only">切换颜色主题</span>
+        </button>
+        <a class="nav-link icon-link" href="https://github.com/pengqianhan/vibecoding-app-store" target="_blank" rel="noreferrer" aria-label="本项目 GitHub 仓库">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.22.48-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero container">
+      <svg class="hero-wordmark" viewBox="0 0 220 76" fill="none" aria-hidden="true">
+        <path d="M18 22 L38 58 L58 22" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="80" cy="14" r="4.5" fill="#ff6e00" />
+        <path d="M80 28 V58" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" />
+        <path d="M108 12 V58" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" />
+        <circle cx="126" cy="42" r="16" stroke="currentColor" stroke-width="6.5" />
+        <path d="M164 42 H196 A16 16 0 1 0 191 54" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" />
+      </svg>
+
+      <h1 class="hero-title">触手可及的 Vibecoding 应用商店</h1>
+      <p class="hero-lead">这是一台可操作的桌面精选机。转动左轮切换作品，按下红点键即刻运行网页应用与独立小游戏。</p>
+
+      <!-- Signature Interactive Hardware Deck (oyn Field Recorder homage) -->
+      <div class="vibe-deck" aria-label="精选作品控制台">
+        <div class="deck-module deck-rotor-module">
+          <div class="rotor-well">
+            <button id="rotorWheel" class="rotor-wheel" type="button" aria-label="旋转切换精选作品">
+              <span class="rotor-ridge rotor-ridge--top" aria-hidden="true"></span>
+              <span class="rotor-ridge rotor-ridge--bottom" aria-hidden="true"></span>
+              <span class="rotor-ridge rotor-ridge--left" aria-hidden="true"></span>
+              <span class="rotor-ridge rotor-ridge--right" aria-hidden="true"></span>
+              <span class="rotor-indicator" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="deck-module deck-panel-module">
+          <div class="oled-bay">
+            <div class="oled-screen" aria-live="polite">
+              <div class="oled-meta">
+                <span id="oledSlot" class="oled-slot">APP 01</span>
+                <span id="oledTitle" class="oled-sub">City of Steals · Slop Auckland</span>
+              </div>
+              <div class="oled-visual">
+                <img id="oledThumb" class="oled-thumb" src="./assets/previews/slop-auckland.png" alt="" />
+                <canvas id="oledCanvas" class="oled-canvas" width="260" height="64" hidden></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="deck-controls-grid">
+            <div class="key-bed">
+              <div class="key-row-top" role="group" aria-label="精选槽位">
+                <button class="deck-key" type="button" data-slot="0" aria-pressed="true">01</button>
+                <button class="deck-key" type="button" data-slot="1" aria-pressed="false">02</button>
+                <button class="deck-key" type="button" data-slot="2" aria-pressed="false">03</button>
+                <button class="deck-key" type="button" data-slot="3" aria-pressed="false">04</button>
+                <button class="deck-key" type="button" data-slot="4" aria-pressed="false">05</button>
+              </div>
+              <div class="key-row-bottom">
+                <button id="deckLaunch" class="deck-key deck-key--tall deck-key--launch" type="button" aria-label="运行当前精选作品">
+                  <span class="led-dot" aria-hidden="true"></span>
+                  <span class="key-caption">PLAY</span>
+                </button>
+                <button id="deckPrev" class="deck-key deck-key--tall" type="button" aria-label="上一个作品">◁</button>
+                <button id="deckNext" class="deck-key deck-key--tall" type="button" aria-label="随机切换作品">↻</button>
+              </div>
+            </div>
+
+            <div class="deck-side-col">
+              <div class="hw-switch-wrap">
+                <span class="hw-label">SFX</span>
+                <button id="sfxSwitch" class="hw-switch" type="button" role="switch" aria-checked="true" aria-label="按键机械音效开关">
+                  <span class="hw-switch-thumb" aria-hidden="true"></span>
+                </button>
+              </div>
+              <span class="etched-logo" aria-hidden="true">vibe</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Interstitial (oyn material-layer reveal homage) -->
+    <section class="interstitial container" aria-label="设计理念">
+      <p class="interstitial-copy">
+        所有界面都由原生语义 HTML 驱动。关闭陶瓷材质层
+        <button id="materialSwitch" class="inline-switch" type="button" role="switch" aria-checked="true" aria-label="切换陶瓷材质层">
+          <span class="inline-switch-thumb" aria-hidden="true"></span>
+        </button>
+        即可透视支撑交互与排版的纯结构骨架。
+      </p>
+      <p class="interstitial-copy">
+        零构建依赖，纯静态托管。只需在目录里放入单文件网页或外部链接，移除多余的
+        <span class="code-strike">backend</span> 与 <span class="code-strike">bundler</span>，即可对外展示你的全部作品。
+      </p>
+    </section>
+
+    <!-- Store Catalog Gallery -->
+    <section id="store" class="store-section container">
+      <div class="store-toolbar">
+        <h2 class="section-heading">全部作品</h2>
+
+        <div class="toolbar-controls">
+          <div class="segmented recess-track" role="tablist" aria-label="按分类筛选作品">
+            <button class="segmented-item" type="button" role="tab" data-category="all" aria-selected="true">全部</button>
+            <button class="segmented-item" type="button" role="tab" data-category="game" aria-selected="false">游戏</button>
+            <button class="segmented-item" type="button" role="tab" data-category="world" aria-selected="false">3D 世界</button>
+            <button class="segmented-item" type="button" role="tab" data-category="app" aria-selected="false">应用</button>
+          </div>
+
+          <label class="search-recess recess-track">
+            <span class="sr-only">搜索作品</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+            <input id="searchInput" type="search" placeholder="搜索应用或游戏..." autocomplete="off" />
+          </label>
+        </div>
+      </div>
+
+      <div id="appGrid" class="app-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- Submit Section -->
+    <section id="submit" class="docs-section container">
+      <div class="docs-grid">
+        <div class="docs-copy">
+          <h2 class="section-heading">上架你的 Vibecoding 作品</h2>
+          <p>支持任意 Coding Agent 自动提交（Claude Code、Codex、Antigravity、Cursor、Gemini CLI 等），也可以手动改 JSON 提 PR。</p>
+          <ol class="steps-list">
+            <li><span class="step-num">01</span><span>Clone 本仓库（内置 <code>.agents/skills/submit-app</code> 与 <code>AGENTS.md</code>），或运行右侧命令安装技能。</span></li>
+            <li><span class="step-num">02</span><span>把你的在线 URL（或单文件 HTML）交给 Agent，它会自动截预览图、更新 <code>data/apps.json</code> 并本地校验。</span></li>
+            <li><span class="step-num">03</span><span>Agent 自动提交 Pull Request 到 <code>main</code> 分支，合并后即上线展示。</span></li>
+          </ol>
+        </div>
+
+        <div class="code-well recess-track">
+          <div class="code-well-head">
+            <span>Coding Agent 一键提交</span>
+            <button id="copySnippet" class="ceramic-btn" type="button">复制命令</button>
+          </div>
+          <pre id="jsonSnippet"># 1. 安装提交技能（或直接 clone 仓库自动识别）
+npx skills add pengqianhan/vibecoding-app-store --skill submit-app
+
+# 2. 对你的任意 Coding Agent 说：
+使用 submit-app 把 https://your-app.com 提交到 vibe app store</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <div class="footer-creator">
+      <img class="footer-avatar ceramic-surface" src="./assets/avatar.jpg" alt="pengqianhan 头像" width="56" height="56" />
+      <p class="footer-statement">More worlds coming.</p>
+    </div>
+    <p class="footer-note">curated by pengqianhan · vibe app store</p>
+  </footer>
+
+  <!-- Playable App Modal (<dialog> with light-dismiss & top-layer animation) -->
+  <dialog id="appDialog" class="app-dialog" closedby="any" aria-labelledby="dialogTitle">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div class="dialog-title-group">
+          <h2 id="dialogTitle" class="dialog-title">App</h2>
+          <span id="dialogMeta" class="dialog-meta"></span>
+        </div>
+        <div class="dialog-actions">
+          <a id="dialogOpenExternal" class="ceramic-btn" href="#" target="_blank" rel="noreferrer">新窗口打开</a>
+          <button id="dialogClose" class="ceramic-btn ceramic-btn--accent" type="button">关闭</button>
+        </div>
+      </div>
+
+      <div class="dialog-stage">
+        <div class="dialog-frame-wrap">
+          <iframe id="dialogFrame" class="dialog-frame" title="应用运行舞台" sandbox="allow-scripts allow-same-origin allow-downloads allow-popups"></iframe>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <span class="dialog-prompt-label">VIBECODING PROMPT</span>
+        <p id="dialogPrompt" class="dialog-prompt-text"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./scripts/app.js"></script>
+</body>
+</html>

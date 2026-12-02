@@ -1,0 +1,113 @@
+name: Review App Submission
+
+on:
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check modified file scope
+        run: |
+          BASE_SHA="${{ github.event.pull_request.base.sha }}"
+          CHANGED=$(git diff --name-only "$BASE_SHA"...HEAD)
+          echo "Changed files:"
+          echo "$CHANGED"
+          for file in $CHANGED; do
+            case "$file" in
+              data/apps.json|assets/previews/*|demos/*)
+                ;;
+              *)
+                echo "::error::Submission PRs may only modify data/apps.json, assets/previews/*, or demos/*. Disallowed file: $file"
+                exit 1
+                ;;
+            esac
+          done
+
+      - name: Validate manifest, preview images, and live URLs
+        run: |
+          node <<'EOF'
+          const fs = require('fs');
+          const path = require('path');
+
+          const raw = fs.readFileSync('data/apps.json', 'utf8');
+          const apps = JSON.parse(raw);
+          if (!Array.isArray(apps) || apps.length === 0) {
+            throw new Error('data/apps.json must be a non-empty array.');
+          }
+
+          const validCategories = new Set(['game', 'world', 'app']);
+          const requiredFields = ['id', 'slot', 'title', 'description', 'category', 'categoryLabel', 'controls', 'author', 'prompt', 'url', 'image'];
+          const seenIds = new Set();
+          const seenSlots = new Set();
+          const maxImageBytes = 1.5 * 1024 * 1024;
+
+          (async () => {
+            for (const [i, app] of apps.entries()) {
+              const label = app.id || `index ${i}`;
+              for (const field of requiredFields) {
+                if (!app[field] || typeof app[field] !== 'string' || !app[field].trim()) {
+                  throw new Error(`[${label}] Missing required string field: ${field}`);
+                }
+              }
+
+              if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(app.id)) {
+                throw new Error(`[${label}] id must be lowercase kebab-case.`);
+              }
+              if (seenIds.has(app.id)) throw new Error(`[${label}] Duplicate id.`);
+              seenIds.add(app.id);
+
+              if (!/^\d{2,}$/.test(app.slot)) {
+                throw new Error(`[${label}] slot must be zero-padded digits (e.g. "06").`);
+              }
+              if (seenSlots.has(app.slot)) throw new Error(`[${label}] Duplicate slot: ${app.slot}`);
+              seenSlots.add(app.slot);
+
+              if (!validCategories.has(app.category)) {
+                throw new Error(`[${label}] Invalid category "${app.category}". Allowed: game, world, app.`);
+              }
+
+              // Preview image check
+              const imgPath = path.resolve(app.image);
+              if (!fs.existsSync(imgPath)) {
+                throw new Error(`[${label}] Preview image not found: ${app.image}`);
+              }
+              if (!/\.(png|jpe?g|webp)$/i.test(app.image)) {
+                throw new Error(`[${label}] Preview image must be .png, .jpg, .jpeg, or .webp.`);
+              }
+              const stat = fs.statSync(imgPath);
+              if (stat.size === 0 || stat.size > maxImageBytes) {
+                throw new Error(`[${label}] Preview image size must be > 0 and <= 1.5 MB.`);
+              }
+
+              // URL check: must be live HTTPS URL (not github.com repo page) or local demos/*.html
+              if (app.url.startsWith('./demos/')) {
+                const demoPath = path.resolve(app.url);
+                if (!fs.existsSync(demoPath)) {
+                  throw new Error(`[${label}] Local demo file not found: ${app.url}`);
+                }
+              } else if (/^https:\/\//.test(app.url)) {
+                const parsed = new URL(app.url);
+                if (parsed.hostname === 'github.com' || parsed.hostname === 'www.github.com') {
+                  throw new Error(`[${label}] url must be a live playable site (e.g. GitHub Pages *.github.io), not a github.com repository page. Put the repo link in repoUrl.`);
+                }
+                const res = await fetch(app.url, { method: 'GET', redirect: 'follow' });
+                if (!res.ok) {
+                  throw new Error(`[${label}] Live url returned HTTP ${res.status}: ${app.url}`);
+                }
+              } else {
+                throw new Error(`[${label}] url must start with https:// or ./demos/`);
+              }
+            }
+            console.log(`Validated ${apps.length} app entries successfully.`);
+          })().catch((err) => {
+            console.error(`::error::${err.message}`);
+            process.exit(1);
+          });
+          EOF

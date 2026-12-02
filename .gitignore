@@ -1,0 +1,7 @@
+# Local authoring skills (not distributed with the repo)
+.claude/skills/writing-for-agents/
+.agents/skills/writing-for-agents/
+
+# OS metadata
+.DS_Store
+Thumbs.db
