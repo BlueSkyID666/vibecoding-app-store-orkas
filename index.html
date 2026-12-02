@@ -33,14 +33,15 @@
             <path d="M84 23.5 H101 A8.5 8.5 0 1 0 98.5 30" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" />
           </svg>
         </a>
-        <a href="#store" class="nav-link">应用商店</a>
-        <a href="#submit" class="nav-link">提交作品</a>
+        <a href="#store" class="nav-link" data-i18n="navStore">应用商店</a>
+        <a href="#submit" class="nav-link" data-i18n="navSubmit">提交作品</a>
       </nav>
 
       <div class="nav-right">
+        <button id="langToggle" class="theme-toggle" type="button" aria-label="Switch language / 切换语言">EN</button>
         <button id="themeToggle" class="theme-toggle" type="button" aria-label="切换明暗主题">
-          <span class="theme-icon-light" aria-hidden="true">浅色</span>
-          <span class="theme-icon-dark" aria-hidden="true">深色</span>
+          <span class="theme-icon-light" aria-hidden="true" data-i18n="themeLight">浅色</span>
+          <span class="theme-icon-dark" aria-hidden="true" data-i18n="themeDark">深色</span>
           <span class="sr-only">切换颜色主题</span>
         </button>
         <a class="nav-link icon-link" href="https://github.com/pengqianhan/vibecoding-app-store" target="_blank" rel="noreferrer" aria-label="本项目 GitHub 仓库">
@@ -65,8 +66,8 @@
         <path d="M164 42 H196 A16 16 0 1 0 191 54" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" />
       </svg>
 
-      <h1 class="hero-title">触手可及的 Vibecoding 应用商店</h1>
-      <p class="hero-lead">这是一台可操作的桌面精选机。转动左轮切换作品，按下红点键即刻运行网页应用与独立小游戏。</p>
+      <h1 class="hero-title" data-i18n="heroTitle">触手可及的 Vibecoding 应用商店</h1>
+      <p class="hero-lead" data-i18n="heroLead">这是一台可操作的桌面精选机。转动左轮切换作品，按下红点键即刻运行网页应用与独立小游戏。</p>
 
       <!-- Signature Interactive Hardware Deck (oyn Field Recorder homage) -->
       <div class="vibe-deck" aria-label="精选作品控制台">
@@ -132,29 +133,29 @@
     <!-- Editorial Interstitial (oyn material-layer reveal homage) -->
     <section class="interstitial container" aria-label="设计理念">
       <p class="interstitial-copy">
-        所有界面都由原生语义 HTML 驱动。关闭陶瓷材质层
+        <span data-i18n="interstitial1Pre">所有界面都由原生语义 HTML 驱动。关闭陶瓷材质层</span>
         <button id="materialSwitch" class="inline-switch" type="button" role="switch" aria-checked="true" aria-label="切换陶瓷材质层">
           <span class="inline-switch-thumb" aria-hidden="true"></span>
         </button>
-        即可透视支撑交互与排版的纯结构骨架。
+        <span data-i18n="interstitial1Post">即可透视支撑交互与排版的纯结构骨架。</span>
       </p>
       <p class="interstitial-copy">
-        零构建依赖，纯静态托管。只需在目录里放入单文件网页或外部链接，移除多余的
-        <span class="code-strike">backend</span> 与 <span class="code-strike">bundler</span>，即可对外展示你的全部作品。
+        <span data-i18n="interstitial2Pre">零构建依赖，纯静态托管。只需在目录里放入单文件网页或外部链接，移除多余的</span>
+        <span class="code-strike">backend</span> <span data-i18n="interstitial2Mid">与</span> <span class="code-strike">bundler</span><span data-i18n="interstitial2Post">，即可对外展示你的全部作品。</span>
       </p>
     </section>
 
     <!-- Store Catalog Gallery -->
     <section id="store" class="store-section container">
       <div class="store-toolbar">
-        <h2 class="section-heading">全部作品</h2>
+        <h2 class="section-heading" data-i18n="storeHeading">全部作品</h2>
 
         <div class="toolbar-controls">
           <div class="segmented recess-track" role="tablist" aria-label="按分类筛选作品">
-            <button class="segmented-item" type="button" role="tab" data-category="all" aria-selected="true">全部</button>
-            <button class="segmented-item" type="button" role="tab" data-category="game" aria-selected="false">游戏</button>
-            <button class="segmented-item" type="button" role="tab" data-category="world" aria-selected="false">3D 世界</button>
-            <button class="segmented-item" type="button" role="tab" data-category="app" aria-selected="false">应用</button>
+            <button class="segmented-item" type="button" role="tab" data-category="all" aria-selected="true" data-i18n="catAll">全部</button>
+            <button class="segmented-item" type="button" role="tab" data-category="game" aria-selected="false" data-i18n="catGame">游戏</button>
+            <button class="segmented-item" type="button" role="tab" data-category="world" aria-selected="false" data-i18n="catWorld">3D 世界</button>
+            <button class="segmented-item" type="button" role="tab" data-category="app" aria-selected="false" data-i18n="catApp">应用</button>
           </div>
 
           <label class="search-recess recess-track">
@@ -163,7 +164,7 @@
               <circle cx="11" cy="11" r="7"></circle>
               <path d="m20 20-3.5-3.5"></path>
             </svg>
-            <input id="searchInput" type="search" placeholder="搜索应用或游戏..." autocomplete="off" />
+            <input id="searchInput" type="search" placeholder="搜索应用或游戏..." data-i18n-placeholder="searchPlaceholder" autocomplete="off" />
           </label>
         </div>
       </div>
@@ -175,19 +176,19 @@
     <section id="submit" class="docs-section container">
       <div class="docs-grid">
         <div class="docs-copy">
-          <h2 class="section-heading">上架你的 Vibecoding 作品</h2>
-          <p>支持任意 Coding Agent 自动提交（Claude Code、Codex、Antigravity、Cursor、Gemini CLI 等），也可以手动改 JSON 提 PR。</p>
+          <h2 class="section-heading" data-i18n="submitHeading">上架你的 Vibecoding 作品</h2>
+          <p data-i18n="submitDesc">支持任意 Coding Agent 自动提交（Claude Code、Codex、Antigravity、Cursor、Gemini CLI 等），也可以手动改 JSON 提 PR。</p>
           <ol class="steps-list">
-            <li><span class="step-num">01</span><span>Clone 本仓库（内置 <code>.agents/skills/submit-app</code> 与 <code>AGENTS.md</code>），或运行右侧命令安装技能。</span></li>
-            <li><span class="step-num">02</span><span>把你的在线 URL（或单文件 HTML）交给 Agent，它会自动截预览图、更新 <code>data/apps.json</code> 并本地校验。</span></li>
-            <li><span class="step-num">03</span><span>Agent 自动提交 Pull Request 到 <code>main</code> 分支，合并后即上线展示。</span></li>
+            <li><span class="step-num">01</span><span data-i18n="step1">Clone 本仓库（内置 <code>.agents/skills/submit-app</code> 与 <code>AGENTS.md</code>），或运行右侧命令安装技能。</span></li>
+            <li><span class="step-num">02</span><span data-i18n="step2">把你的在线 URL（或单文件 HTML）交给 Agent，它会自动截预览图、更新 <code>data/apps.json</code> 并本地校验。</span></li>
+            <li><span class="step-num">03</span><span data-i18n="step3">Agent 自动提交 Pull Request 到 <code>main</code> 分支，合并后即上线展示。</span></li>
           </ol>
         </div>
 
         <div class="code-well recess-track">
           <div class="code-well-head">
-            <span>Coding Agent 一键提交</span>
-            <button id="copySnippet" class="ceramic-btn" type="button">复制命令</button>
+            <span data-i18n="codeWellTitle">Coding Agent 一键提交</span>
+            <button id="copySnippet" class="ceramic-btn" type="button" data-i18n="copyBtn">复制命令</button>
           </div>
           <pre id="jsonSnippet"># 1. 安装提交技能（或直接 clone 仓库自动识别）
 npx skills add pengqianhan/vibecoding-app-store --skill submit-app
@@ -216,8 +217,8 @@ npx skills add pengqianhan/vibecoding-app-store --skill submit-app
           <span id="dialogMeta" class="dialog-meta"></span>
         </div>
         <div class="dialog-actions">
-          <a id="dialogOpenExternal" class="ceramic-btn" href="#" target="_blank" rel="noreferrer">新窗口打开</a>
-          <button id="dialogClose" class="ceramic-btn ceramic-btn--accent" type="button">关闭</button>
+          <a id="dialogOpenExternal" class="ceramic-btn" href="#" target="_blank" rel="noreferrer" data-i18n="openExternal">新窗口打开</a>
+          <button id="dialogClose" class="ceramic-btn ceramic-btn--accent" type="button" data-i18n="closeBtn">关闭</button>
         </div>
       </div>
 
