@@ -30,6 +30,7 @@ Read `data/resources.json` as the source of truth for field formatting. Apply th
 - **`category` & `categoryLabel`**: pick `"tool"` or `"tutorial"` and a concise Chinese badge (`"Agent 工作台"`, `"AI 游戏工作室"`, `"3D 工作流"`).
 - **`source` & `author`**: platform name (`"GitHub"`, `"X"`) and org or `@handle`.
 - **`url`**: live `https://` link (`github.com` repositories and `x.com` / `twitter.com` posts are accepted).
+- **`stars`** *(optional, recommended for GitHub tools)*: integer GitHub star count used to sort and display stars on dev tool cards.
 - **`image`**: `""` for the built-in stylized cover, or `"./assets/previews/<id>.<ext>"`.
 - **`preview`**: stylized cover variant (`"terminal"` for CLI/agent harnesses, `"canvas"` for studio/GUI tools, `"guide"` for tutorials).
 - **`en`**: object with English `title`, `categoryLabel`, and `description`.

@@ -797,6 +797,16 @@ function createAppCard(app) {
   return card;
 }
 
+const STATIC_TOOL_PREVIEW_TICK = 1.6;
+
+function formatStars(count) {
+  if (typeof count !== 'number' || !Number.isFinite(count) || count < 0) return '';
+  if (count >= 1000) {
+    return `${(count / 1000).toFixed(1).replace(/\.0$/, '')}k`;
+  }
+  return String(Math.round(count));
+}
+
 function createResourceCard(item) {
   const card = document.createElement('a');
   card.className = 'app-card ceramic-surface resource-card';
@@ -809,8 +819,15 @@ function createResourceCard(item) {
   const desc = escapeHtml(appField(item, 'description'));
   const source = escapeHtml(item.source || '');
   const author = escapeHtml(item.author || '');
-  const metaLeft = [source, author].filter(Boolean).join(' · ');
   const isTutorial = item.category === 'tutorial';
+  const starText = !isTutorial ? formatStars(item.stars) : '';
+  const exactStars = starText ? item.stars.toLocaleString('en-US') : '';
+  const starsBadge = starText
+    ? `<span class="resource-stars" title="${exactStars} GitHub Stars" aria-label="${exactStars} GitHub Stars"><svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>${escapeHtml(starText)}</span>`
+    : '';
+  const metaLeft = starText && item.source === 'GitHub'
+    ? author || source
+    : [source, author].filter(Boolean).join(' · ');
   const typePill = isTutorial ? 'GUIDE' : 'TOOL';
   const ctaText = escapeHtml(isTutorial ? t('tutorialCta') : t('toolCta'));
   const sourceBadge = source ? `<span class="resource-source-badge">${escapeHtml(item.source.toUpperCase())}</span>` : '';
@@ -831,7 +848,10 @@ function createResourceCard(item) {
     </div>
     <p class="app-card-desc">${desc}</p>
     <div class="app-card-foot">
-      <span class="resource-meta">${metaLeft}</span>
+      <span class="resource-meta-group">
+        ${starsBadge}
+        <span class="resource-meta">${metaLeft}</span>
+      </span>
       <span class="app-card-cta">${ctaText}</span>
     </div>
   `;
@@ -840,7 +860,12 @@ function createResourceCard(item) {
   const canvas = card.querySelector('canvas');
   if (canvas) {
     const previewType = item.preview || (isTutorial ? 'guide' : 'terminal');
-    cardCanvases.push({ ctx: canvas.getContext('2d'), w: canvas.width, h: canvas.height, type: previewType });
+    const ctx = canvas.getContext('2d');
+    if (isTutorial) {
+      cardCanvases.push({ ctx, w: canvas.width, h: canvas.height, type: previewType });
+    } else {
+      drawPreview(ctx, canvas.width, canvas.height, previewType, STATIC_TOOL_PREVIEW_TICK);
+    }
   }
   return card;
 }
@@ -872,6 +897,13 @@ function renderResourceGrid(gridEl, category, query, emptyKey) {
   const items = state.resources.filter(
     (res) => res.category === category && matchesQuery(res, q)
   );
+  if (category === 'tool') {
+    items.sort((a, b) => {
+      const sa = typeof a.stars === 'number' ? a.stars : -1;
+      const sb = typeof b.stars === 'number' ? b.stars : -1;
+      return sb - sa;
+    });
+  }
 
   gridEl.innerHTML = '';
   if (items.length === 0) {

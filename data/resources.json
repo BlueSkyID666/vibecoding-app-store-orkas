@@ -1,209 +1,5 @@
 [
   {
-    "id": "opengame",
-    "category": "tool",
-    "categoryLabel": "Agent 工作台",
-    "title": "OpenGame",
-    "description": "开源本地工作空间与 Harness，将 Claude Code、Codex、DeepSeek 等编程 Agent 变为全栈 AI 游戏工作室，内置 2D/3D/WebGL 小游戏模板、MCP 工具与自动试玩验证。",
-    "source": "GitHub",
-    "author": "nexu-io",
-    "url": "https://github.com/nexu-io/opengame",
-    "image": "",
-    "preview": "terminal",
-    "en": {
-      "title": "OpenGame",
-      "categoryLabel": "Agent Harness",
-      "description": "Open-source local workspace and harness turning coding agents (Claude Code, Codex, DeepSeek) into a full-stack AI game studio for 2D/3D/WebGL mini-games, with templates, MCP tools, and automated playtest verification."
-    }
-  },
-  {
-    "id": "ohmygame",
-    "category": "tool",
-    "categoryLabel": "AI 游戏工作室",
-    "title": "OhMyGame",
-    "description": "开源本地优先的「一人 AI 游戏工作室」桌面端应用，提供融合设计文档、2D/3D 美术、音频与代码的统一画布，支持 BYOK Agent、可视化试玩测试以及 Godot/Unity/Unreal/Blender 插件。",
-    "source": "GitHub",
-    "author": "WhiteTowerAI",
-    "url": "https://github.com/WhiteTowerAI/ohmygame",
-    "image": "",
-    "preview": "canvas",
-    "en": {
-      "title": "OhMyGame",
-      "categoryLabel": "AI Game Studio",
-      "description": "Open-source local-first desktop app (\"one-person AI game studio\") featuring a unified canvas for design docs, 2D/3D art, audio, and code, with BYOK agents, visual playtesting, and Godot/Unity/Unreal/Blender plugins."
-    }
-  },
-  {
-    "id": "little-prince-3d-ai-workflow",
-    "category": "tutorial",
-    "categoryLabel": "3D 工作流",
-    "title": "用 AI 工作流从零打造《小王子》3D 互动探索游戏",
-    "description": "一步步拆解如何结合 Opus、Tripo、Blender 与 Unity 搭建可互动的《小王子》3D 探索游戏，涵盖 3D 资产生成、场景整合与完整 AI 辅助开发工作流。",
-    "source": "X",
-    "author": "@Saccc_c",
-    "url": "https://x.com/saccc_c/status/2110694725640474759",
-    "image": "",
-    "preview": "guide",
-    "en": {
-      "title": "Build a 3D 'The Little Prince' Game with AI Workflow",
-      "categoryLabel": "3D Workflow",
-      "description": "Step-by-step AI workflow tutorial for building an interactive 3D The Little Prince exploration game using Opus, Tripo, Blender, and Unity."
-    }
-  },
-  {
-    "id": "claude-code-game-studios",
-    "category": "tool",
-    "categoryLabel": "游戏开发 Skill",
-    "title": "Claude Code Game Studios",
-    "description": "内置 49 个工作室岗位 Agent 和 75 套流程 Skill，从提问立项、撰写单页策划案到后台跑通原型并截图验收一套走完。",
-    "source": "GitHub",
-    "author": "Donchitos",
-    "url": "https://github.com/Donchitos/Claude-Code-Game-Studios",
-    "image": "",
-    "preview": "terminal",
-    "en": {
-      "title": "Claude Code Game Studios",
-      "categoryLabel": "GameDev Skills",
-      "description": "Includes 49 studio-role agents and 75 workflow skills covering pitching, one-page design docs, autonomous prototyping, and screenshot-based verification."
-    }
-  },
-  {
-    "id": "awesome-gamedev-agent-skills",
-    "category": "tool",
-    "categoryLabel": "游戏开发 Skill",
-    "title": "Awesome GameDev Agent Skills",
-    "description": "79 个跨引擎游戏开发 Skill，按任务自动匹配，覆盖 Godot、Unity、Unreal、Three.js、Phaser 等 12 个引擎，均在真实引擎中实测验证。",
-    "source": "GitHub",
-    "author": "gamedev-skills",
-    "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
-    "image": "",
-    "preview": "terminal",
-    "en": {
-      "title": "Awesome GameDev Agent Skills",
-      "categoryLabel": "GameDev Skills",
-      "description": "79 cross-engine game development skills auto-matched by task across 12 engines including Godot, Unity, Unreal, Three.js, and Phaser, tested in real engines."
-    }
-  },
-  {
-    "id": "godogen",
-    "category": "tool",
-    "categoryLabel": "游戏开发 Skill",
-    "title": "Godogen",
-    "description": "专为 Claude Code、Codex 与 Antigravity 打造的游戏开发技能包，涵盖引擎选型避坑、本地免费 3D 建模与配音音效，以及后台截屏录屏验收。",
-    "source": "GitHub",
-    "author": "htdt",
-    "url": "https://github.com/htdt/godogen",
-    "image": "",
-    "preview": "terminal",
-    "en": {
-      "title": "Godogen",
-      "categoryLabel": "GameDev Skills",
-      "description": "Game dev skill pack built for Claude Code, Codex, and Antigravity covering engine selection, local free 3D modeling and audio, and headless screenshot/video verification."
-    }
-  },
-  {
-    "id": "threejs-game-skills",
-    "category": "tool",
-    "categoryLabel": "游戏开发 Skill",
-    "title": "Three.js Game Skills",
-    "description": "专为网页 3D 游戏设计的 10 套 Skill，自带武器魔法特效起步包与自动试玩脚本，原生适配 Claude Code、Codex 和 Antigravity。",
-    "source": "GitHub",
-    "author": "majidmanzarpour",
-    "url": "https://github.com/majidmanzarpour/threejs-game-skills",
-    "image": "",
-    "preview": "terminal",
-    "en": {
-      "title": "Three.js Game Skills",
-      "categoryLabel": "GameDev Skills",
-      "description": "10 skills tailored for web 3D games with weapon/magic VFX starter kits and automated playtest scripts, natively supporting Claude Code, Codex, and Antigravity."
-    }
-  },
-  {
-    "id": "dsh-game-studio",
-    "category": "tool",
-    "categoryLabel": "AI 游戏工作室",
-    "title": "DSH Game Studio",
-    "description": "开源 AI 游戏工坊，支持 Claude Code、Codex、Antigravity 与 DSH，一句话用 2D/3D 模板起游戏、换 AI 美术、后台自动试玩，并支持一键导出网页或 4MB 以内微信小游戏。",
-    "source": "GitHub",
-    "author": "ZSeven-W",
-    "url": "https://github.com/ZSeven-W/dsh-game-studio",
-    "image": "",
-    "preview": "canvas",
-    "en": {
-      "title": "DSH Game Studio",
-      "categoryLabel": "AI Game Studio",
-      "description": "Open-source AI game studio supporting Claude Code, Codex, Antigravity, and DSH—spin up 2D/3D templates, swap AI art, auto-playtest, and export to web or <4MB WeChat mini-games."
-    }
-  },
-  {
-    "id": "mcp-for-blender",
-    "category": "tool",
-    "categoryLabel": "引擎 MCP",
-    "title": "MCP for Blender",
-    "description": "让 Agent 直接操控 Blender 搭建 3D 场景、调整材质灯光并导出资产（原名 blender-mcp），是 3D 游戏社区广泛使用的开源桥接工具。",
-    "source": "GitHub",
-    "author": "ahujasid",
-    "url": "https://github.com/ahujasid/mcp-for-blender",
-    "image": "",
-    "preview": "terminal",
-    "en": {
-      "title": "MCP for Blender",
-      "categoryLabel": "Engine MCP",
-      "description": "Open-source bridge (formerly blender-mcp) enabling AI agents to directly control Blender to build 3D scenes, adjust materials and lighting, and export game assets."
-    }
-  },
-  {
-    "id": "unity-mcp",
-    "category": "tool",
-    "categoryLabel": "引擎 MCP",
-    "title": "Unity MCP",
-    "description": "连接 Agent 与 Unity 编辑器的开源桥接，提供 50 个核心工具，支持直接驱动搭场景、修改 C# 脚本、运行测试与打包构建。",
-    "source": "GitHub",
-    "author": "CoplayDev",
-    "url": "https://github.com/CoplayDev/unity-mcp",
-    "image": "",
-    "preview": "terminal",
-    "en": {
-      "title": "Unity MCP",
-      "categoryLabel": "Engine MCP",
-      "description": "Open-source bridge connecting AI agents with the Unity Editor via 50 core tools to build scenes, edit C# scripts, run tests, and trigger builds."
-    }
-  },
-  {
-    "id": "godot-ai",
-    "category": "tool",
-    "categoryLabel": "引擎 MCP",
-    "title": "Godot AI",
-    "description": "实时连接 Godot 4.7+ 编辑器的开源 MCP，内置 46 个工具与 120 多项操作，支持一键配置 Claude Code、Codex 与 Antigravity。",
-    "source": "GitHub",
-    "author": "hi-godot",
-    "url": "https://github.com/hi-godot/godot-ai",
-    "image": "",
-    "preview": "terminal",
-    "en": {
-      "title": "Godot AI",
-      "categoryLabel": "Engine MCP",
-      "description": "Open-source MCP connecting live to the Godot 4.7+ Editor with 46 tools and 120+ operations, featuring one-click setup for Claude Code, Codex, and Antigravity."
-    }
-  },
-  {
-    "id": "unreal-engine-skills",
-    "category": "tool",
-    "categoryLabel": "引擎 MCP",
-    "title": "Unreal Engine Skills",
-    "description": "Epic 官方开源的虚幻引擎 Claude Code 插件，通过 MCP 开放 30 多组官方工具集，可直接调用蓝图、材质、粒子特效与自动测试。",
-    "source": "GitHub",
-    "author": "EpicGames",
-    "url": "https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin",
-    "image": "",
-    "preview": "terminal",
-    "en": {
-      "title": "Unreal Engine Skills",
-      "categoryLabel": "Engine MCP",
-      "description": "Official open-source Unreal Engine plugin for Claude Code by Epic Games, exposing 30+ MCP toolsets for Blueprints, materials, VFX, and automated testing."
-    }
-  },
-  {
     "id": "godot",
     "category": "tool",
     "categoryLabel": "游戏引擎",
@@ -212,6 +8,7 @@
     "source": "GitHub",
     "author": "godotengine",
     "url": "https://github.com/godotengine/godot",
+    "stars": 121520,
     "image": "",
     "preview": "canvas",
     "en": {
@@ -229,114 +26,13 @@
     "source": "GitHub",
     "author": "mrdoob",
     "url": "https://github.com/mrdoob/three.js",
+    "stars": 120350,
     "image": "",
     "preview": "canvas",
     "en": {
       "title": "Three.js",
       "categoryLabel": "Game Engine",
       "description": "Leading open-source WebGL/WebGPU 3D engine with abundant LLM training coverage, ideal for quickly spinning up playable single-page 3D prototypes with AI."
-    }
-  },
-  {
-    "id": "phaser",
-    "category": "tool",
-    "categoryLabel": "游戏引擎",
-    "title": "Phaser",
-    "description": "老牌开源 HTML5 2D 游戏框架，物理碰撞、动画与键鼠触控开箱即用，AI 编写 2D 网页小游戏命中率极高。",
-    "source": "GitHub",
-    "author": "phaserjs",
-    "url": "https://github.com/phaserjs/phaser",
-    "image": "",
-    "preview": "canvas",
-    "en": {
-      "title": "Phaser",
-      "categoryLabel": "Game Engine",
-      "description": "Battle-tested open-source HTML5 2D game framework with built-in physics, animations, and input handling—high reliability for AI-generated 2D web games."
-    }
-  },
-  {
-    "id": "rapier",
-    "category": "tool",
-    "categoryLabel": "物理引擎",
-    "title": "Rapier",
-    "description": "Rust 编写的高性能开源 2D/3D 物理引擎，支持网页、Godot 与 Bevy，处理碰撞、重力与载具手感表现稳定。",
-    "source": "GitHub",
-    "author": "dimforge",
-    "url": "https://github.com/dimforge/rapier",
-    "image": "",
-    "preview": "terminal",
-    "en": {
-      "title": "Rapier",
-      "categoryLabel": "Physics Engine",
-      "description": "High-performance open-source 2D/3D physics engine written in Rust, supporting Web/WASM, Godot, and Bevy for reliable collisions, gravity, and vehicle dynamics."
-    }
-  },
-  {
-    "id": "trellis-2",
-    "category": "tool",
-    "categoryLabel": "3D 资产生成",
-    "title": "TRELLIS.2",
-    "description": "微软 MIT 开源的 40 亿参数图生 3D 模型，输入一张参考图即可生成带完整光影材质与复杂细节的 3D 游戏资产。",
-    "source": "GitHub",
-    "author": "microsoft",
-    "url": "https://github.com/microsoft/TRELLIS.2",
-    "image": "",
-    "preview": "canvas",
-    "en": {
-      "title": "TRELLIS.2",
-      "categoryLabel": "3D Asset Gen",
-      "description": "Microsoft's MIT-licensed 4B-parameter image-to-3D model that turns a single reference image into detailed 3D game assets with full materials and lighting."
-    }
-  },
-  {
-    "id": "blender-skills",
-    "category": "tool",
-    "categoryLabel": "3D 资产与美术",
-    "title": "Blender Skills",
-    "description": "94 个 Blender 游戏美术专精 Skill，配合 Blender MCP 跑通从搭白模、修面贴材质、绑骨骼到导出进三大引擎的完整流程。",
-    "source": "GitHub",
-    "author": "arjun988",
-    "url": "https://github.com/arjun988/blender-skills",
-    "image": "",
-    "preview": "canvas",
-    "en": {
-      "title": "Blender Skills",
-      "categoryLabel": "3D Art Skills",
-      "description": "94 specialized Blender game-art skills pairing with Blender MCP to automate blockout, retopology, texturing, rigging, and export to major game engines."
-    }
-  },
-  {
-    "id": "pixelfx",
-    "category": "tool",
-    "categoryLabel": "特效与美术",
-    "title": "pixelfx",
-    "description": "244 种纯代码编写的像素风火焰、爆炸、魔法与打击特效，支持导出连贯动画帧图给任意引擎，并自带 Claude Code Skill 辅助边画边看图精修。",
-    "source": "GitHub",
-    "author": "patch-gg",
-    "url": "https://github.com/patch-gg/pixelfx",
-    "image": "",
-    "preview": "canvas",
-    "en": {
-      "title": "pixelfx",
-      "categoryLabel": "VFX & Art",
-      "description": "244 code-generated pixel-art fire, explosion, magic, and hit effects exportable as sprite sheets for any engine, complete with a Claude Code skill for visual iteration."
-    }
-  },
-  {
-    "id": "ace-step-1-5",
-    "category": "tool",
-    "categoryLabel": "AI 配乐",
-    "title": "ACE-Step 1.5",
-    "description": "不到 4GB 显存即可本地运行的开源 AI 音乐模型（支持 Mac），免费不限次快速生成游戏背景音乐与循环配乐。",
-    "source": "GitHub",
-    "author": "ACE-Music",
-    "url": "https://github.com/ACE-Music/ACE-Step-1.5",
-    "image": "",
-    "preview": "canvas",
-    "en": {
-      "title": "ACE-Step 1.5",
-      "categoryLabel": "AI Music",
-      "description": "Open-source local AI music model running under 4GB VRAM (with Mac support) for unlimited, free generation of game soundtracks and looping BGM."
     }
   },
   {
@@ -348,12 +44,157 @@
     "source": "GitHub",
     "author": "microsoft",
     "url": "https://github.com/microsoft/playwright",
+    "stars": 101844,
     "image": "",
     "preview": "terminal",
     "en": {
       "title": "Playwright",
       "categoryLabel": "Auto Playtest",
       "description": "Browser automation framework letting AI agents launch web games, simulate keyboard/mouse input, and capture screenshots to catch black screens, freezes, and layout bugs."
+    }
+  },
+  {
+    "id": "claude-code-game-studios",
+    "category": "tool",
+    "categoryLabel": "游戏开发 Skill",
+    "title": "Claude Code Game Studios",
+    "description": "内置 49 个工作室岗位 Agent 和 75 套流程 Skill，从提问立项、撰写单页策划案到后台跑通原型并截图验收一套走完。",
+    "source": "GitHub",
+    "author": "Donchitos",
+    "url": "https://github.com/Donchitos/Claude-Code-Game-Studios",
+    "stars": 42135,
+    "image": "",
+    "preview": "terminal",
+    "en": {
+      "title": "Claude Code Game Studios",
+      "categoryLabel": "GameDev Skills",
+      "description": "Includes 49 studio-role agents and 75 workflow skills covering pitching, one-page design docs, autonomous prototyping, and screenshot-based verification."
+    }
+  },
+  {
+    "id": "phaser",
+    "category": "tool",
+    "categoryLabel": "游戏引擎",
+    "title": "Phaser",
+    "description": "老牌开源 HTML5 2D 游戏框架，物理碰撞、动画与键鼠触控开箱即用，AI 编写 2D 网页小游戏命中率极高。",
+    "source": "GitHub",
+    "author": "phaserjs",
+    "url": "https://github.com/phaserjs/phaser",
+    "stars": 40964,
+    "image": "",
+    "preview": "canvas",
+    "en": {
+      "title": "Phaser",
+      "categoryLabel": "Game Engine",
+      "description": "Battle-tested open-source HTML5 2D game framework with built-in physics, animations, and input handling—high reliability for AI-generated 2D web games."
+    }
+  },
+  {
+    "id": "mcp-for-blender",
+    "category": "tool",
+    "categoryLabel": "引擎 MCP",
+    "title": "MCP for Blender",
+    "description": "让 Agent 直接操控 Blender 搭建 3D 场景、调整材质灯光并导出资产（原名 blender-mcp），是 3D 游戏社区广泛使用的开源桥接工具。",
+    "source": "GitHub",
+    "author": "ahujasid",
+    "url": "https://github.com/ahujasid/mcp-for-blender",
+    "stars": 37343,
+    "image": "",
+    "preview": "terminal",
+    "en": {
+      "title": "MCP for Blender",
+      "categoryLabel": "Engine MCP",
+      "description": "Open-source bridge (formerly blender-mcp) enabling AI agents to directly control Blender to build 3D scenes, adjust materials and lighting, and export game assets."
+    }
+  },
+  {
+    "id": "unity-mcp",
+    "category": "tool",
+    "categoryLabel": "引擎 MCP",
+    "title": "Unity MCP",
+    "description": "连接 Agent 与 Unity 编辑器的开源桥接，提供 50 个核心工具，支持直接驱动搭场景、修改 C# 脚本、运行测试与打包构建。",
+    "source": "GitHub",
+    "author": "CoplayDev",
+    "url": "https://github.com/CoplayDev/unity-mcp",
+    "stars": 16452,
+    "image": "",
+    "preview": "terminal",
+    "en": {
+      "title": "Unity MCP",
+      "categoryLabel": "Engine MCP",
+      "description": "Open-source bridge connecting AI agents with the Unity Editor via 50 core tools to build scenes, edit C# scripts, run tests, and trigger builds."
+    }
+  },
+  {
+    "id": "ace-step-1-5",
+    "category": "tool",
+    "categoryLabel": "AI 配乐",
+    "title": "ACE-Step 1.5",
+    "description": "不到 4GB 显存即可本地运行的开源 AI 音乐模型（支持 Mac），免费不限次快速生成游戏背景音乐与循环配乐。",
+    "source": "GitHub",
+    "author": "ACE-Music",
+    "url": "https://github.com/ACE-Music/ACE-Step-1.5",
+    "stars": 15517,
+    "image": "",
+    "preview": "canvas",
+    "en": {
+      "title": "ACE-Step 1.5",
+      "categoryLabel": "AI Music",
+      "description": "Open-source local AI music model running under 4GB VRAM (with Mac support) for unlimited, free generation of game soundtracks and looping BGM."
+    }
+  },
+  {
+    "id": "trellis-2",
+    "category": "tool",
+    "categoryLabel": "3D 资产生成",
+    "title": "TRELLIS.2",
+    "description": "微软 MIT 开源的 40 亿参数图生 3D 模型，输入一张参考图即可生成带完整光影材质与复杂细节的 3D 游戏资产。",
+    "source": "GitHub",
+    "author": "microsoft",
+    "url": "https://github.com/microsoft/TRELLIS.2",
+    "stars": 13440,
+    "image": "",
+    "preview": "canvas",
+    "en": {
+      "title": "TRELLIS.2",
+      "categoryLabel": "3D Asset Gen",
+      "description": "Microsoft's MIT-licensed 4B-parameter image-to-3D model that turns a single reference image into detailed 3D game assets with full materials and lighting."
+    }
+  },
+  {
+    "id": "awesome-gamedev-agent-skills",
+    "category": "tool",
+    "categoryLabel": "游戏开发 Skill",
+    "title": "Awesome GameDev Agent Skills",
+    "description": "79 个跨引擎游戏开发 Skill，按任务自动匹配，覆盖 Godot、Unity、Unreal、Three.js、Phaser 等 12 个引擎，均在真实引擎中实测验证。",
+    "source": "GitHub",
+    "author": "gamedev-skills",
+    "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "stars": 13433,
+    "image": "",
+    "preview": "terminal",
+    "en": {
+      "title": "Awesome GameDev Agent Skills",
+      "categoryLabel": "GameDev Skills",
+      "description": "79 cross-engine game development skills auto-matched by task across 12 engines including Godot, Unity, Unreal, Three.js, and Phaser, tested in real engines."
+    }
+  },
+  {
+    "id": "pixelfx",
+    "category": "tool",
+    "categoryLabel": "特效与美术",
+    "title": "pixelfx",
+    "description": "244 种纯代码编写的像素风火焰、爆炸、魔法与打击特效，支持导出连贯动画帧图给任意引擎，并自带 Claude Code Skill 辅助边画边看图精修。",
+    "source": "GitHub",
+    "author": "patch-gg",
+    "url": "https://github.com/patch-gg/pixelfx",
+    "stars": 11286,
+    "image": "",
+    "preview": "canvas",
+    "en": {
+      "title": "pixelfx",
+      "categoryLabel": "VFX & Art",
+      "description": "244 code-generated pixel-art fire, explosion, magic, and hit effects exportable as sprite sheets for any engine, complete with a Claude Code skill for visual iteration."
     }
   },
   {
@@ -365,12 +206,192 @@
     "source": "GitHub",
     "author": "rehan-remade",
     "url": "https://github.com/rehan-remade/universal-modder",
+    "stars": 10054,
     "image": "",
     "preview": "terminal",
     "en": {
       "title": "Universal Modder",
       "categoryLabel": "Game Modding",
       "description": "Point an AI agent at an installed PC game to auto-detect its engine, inspect code, author mods with art and audio assets, and test them live in-game."
+    }
+  },
+  {
+    "id": "godogen",
+    "category": "tool",
+    "categoryLabel": "游戏开发 Skill",
+    "title": "Godogen",
+    "description": "专为 Claude Code、Codex 与 Antigravity 打造的游戏开发技能包，涵盖引擎选型避坑、本地免费 3D 建模与配音音效，以及后台截屏录屏验收。",
+    "source": "GitHub",
+    "author": "htdt",
+    "url": "https://github.com/htdt/godogen",
+    "stars": 7534,
+    "image": "",
+    "preview": "terminal",
+    "en": {
+      "title": "Godogen",
+      "categoryLabel": "GameDev Skills",
+      "description": "Game dev skill pack built for Claude Code, Codex, and Antigravity covering engine selection, local free 3D modeling and audio, and headless screenshot/video verification."
+    }
+  },
+  {
+    "id": "rapier",
+    "category": "tool",
+    "categoryLabel": "物理引擎",
+    "title": "Rapier",
+    "description": "Rust 编写的高性能开源 2D/3D 物理引擎，支持网页、Godot 与 Bevy，处理碰撞、重力与载具手感表现稳定。",
+    "source": "GitHub",
+    "author": "dimforge",
+    "url": "https://github.com/dimforge/rapier",
+    "stars": 6213,
+    "image": "",
+    "preview": "terminal",
+    "en": {
+      "title": "Rapier",
+      "categoryLabel": "Physics Engine",
+      "description": "High-performance open-source 2D/3D physics engine written in Rust, supporting Web/WASM, Godot, and Bevy for reliable collisions, gravity, and vehicle dynamics."
+    }
+  },
+  {
+    "id": "blender-skills",
+    "category": "tool",
+    "categoryLabel": "3D 资产与美术",
+    "title": "Blender Skills",
+    "description": "94 个 Blender 游戏美术专精 Skill，配合 Blender MCP 跑通从搭白模、修面贴材质、绑骨骼到导出进三大引擎的完整流程。",
+    "source": "GitHub",
+    "author": "arjun988",
+    "url": "https://github.com/arjun988/blender-skills",
+    "stars": 5986,
+    "image": "",
+    "preview": "canvas",
+    "en": {
+      "title": "Blender Skills",
+      "categoryLabel": "3D Art Skills",
+      "description": "94 specialized Blender game-art skills pairing with Blender MCP to automate blockout, retopology, texturing, rigging, and export to major game engines."
+    }
+  },
+  {
+    "id": "opengame",
+    "category": "tool",
+    "categoryLabel": "Agent 工作台",
+    "title": "OpenGame",
+    "description": "开源本地工作空间与 Harness，将 Claude Code、Codex、DeepSeek 等编程 Agent 变为全栈 AI 游戏工作室，内置 2D/3D/WebGL 小游戏模板、MCP 工具与自动试玩验证。",
+    "source": "GitHub",
+    "author": "nexu-io",
+    "url": "https://github.com/nexu-io/opengame",
+    "stars": 5587,
+    "image": "",
+    "preview": "terminal",
+    "en": {
+      "title": "OpenGame",
+      "categoryLabel": "Agent Harness",
+      "description": "Open-source local workspace and harness turning coding agents (Claude Code, Codex, DeepSeek) into a full-stack AI game studio for 2D/3D/WebGL mini-games, with templates, MCP tools, and automated playtest verification."
+    }
+  },
+  {
+    "id": "ohmygame",
+    "category": "tool",
+    "categoryLabel": "AI 游戏工作室",
+    "title": "OhMyGame",
+    "description": "开源本地优先的「一人 AI 游戏工作室」桌面端应用，提供融合设计文档、2D/3D 美术、音频与代码的统一画布，支持 BYOK Agent、可视化试玩测试以及 Godot/Unity/Unreal/Blender 插件。",
+    "source": "GitHub",
+    "author": "WhiteTowerAI",
+    "url": "https://github.com/WhiteTowerAI/ohmygame",
+    "stars": 5398,
+    "image": "",
+    "preview": "canvas",
+    "en": {
+      "title": "OhMyGame",
+      "categoryLabel": "AI Game Studio",
+      "description": "Open-source local-first desktop app (\"one-person AI game studio\") featuring a unified canvas for design docs, 2D/3D art, audio, and code, with BYOK agents, visual playtesting, and Godot/Unity/Unreal/Blender plugins."
+    }
+  },
+  {
+    "id": "godot-ai",
+    "category": "tool",
+    "categoryLabel": "引擎 MCP",
+    "title": "Godot AI",
+    "description": "实时连接 Godot 4.7+ 编辑器的开源 MCP，内置 46 个工具与 120 多项操作，支持一键配置 Claude Code、Codex 与 Antigravity。",
+    "source": "GitHub",
+    "author": "hi-godot",
+    "url": "https://github.com/hi-godot/godot-ai",
+    "stars": 3919,
+    "image": "",
+    "preview": "terminal",
+    "en": {
+      "title": "Godot AI",
+      "categoryLabel": "Engine MCP",
+      "description": "Open-source MCP connecting live to the Godot 4.7+ Editor with 46 tools and 120+ operations, featuring one-click setup for Claude Code, Codex, and Antigravity."
+    }
+  },
+  {
+    "id": "threejs-game-skills",
+    "category": "tool",
+    "categoryLabel": "游戏开发 Skill",
+    "title": "Three.js Game Skills",
+    "description": "专为网页 3D 游戏设计的 10 套 Skill，自带武器魔法特效起步包与自动试玩脚本，原生适配 Claude Code、Codex 和 Antigravity。",
+    "source": "GitHub",
+    "author": "majidmanzarpour",
+    "url": "https://github.com/majidmanzarpour/threejs-game-skills",
+    "stars": 3423,
+    "image": "",
+    "preview": "terminal",
+    "en": {
+      "title": "Three.js Game Skills",
+      "categoryLabel": "GameDev Skills",
+      "description": "10 skills tailored for web 3D games with weapon/magic VFX starter kits and automated playtest scripts, natively supporting Claude Code, Codex, and Antigravity."
+    }
+  },
+  {
+    "id": "unreal-engine-skills",
+    "category": "tool",
+    "categoryLabel": "引擎 MCP",
+    "title": "Unreal Engine Skills",
+    "description": "Epic 官方开源的虚幻引擎 Claude Code 插件，通过 MCP 开放 30 多组官方工具集，可直接调用蓝图、材质、粒子特效与自动测试。",
+    "source": "GitHub",
+    "author": "EpicGames",
+    "url": "https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin",
+    "stars": 2092,
+    "image": "",
+    "preview": "terminal",
+    "en": {
+      "title": "Unreal Engine Skills",
+      "categoryLabel": "Engine MCP",
+      "description": "Official open-source Unreal Engine plugin for Claude Code by Epic Games, exposing 30+ MCP toolsets for Blueprints, materials, VFX, and automated testing."
+    }
+  },
+  {
+    "id": "dsh-game-studio",
+    "category": "tool",
+    "categoryLabel": "AI 游戏工作室",
+    "title": "DSH Game Studio",
+    "description": "开源 AI 游戏工坊，支持 Claude Code、Codex、Antigravity 与 DSH，一句话用 2D/3D 模板起游戏、换 AI 美术、后台自动试玩，并支持一键导出网页或 4MB 以内微信小游戏。",
+    "source": "GitHub",
+    "author": "ZSeven-W",
+    "url": "https://github.com/ZSeven-W/dsh-game-studio",
+    "stars": 1140,
+    "image": "",
+    "preview": "canvas",
+    "en": {
+      "title": "DSH Game Studio",
+      "categoryLabel": "AI Game Studio",
+      "description": "Open-source AI game studio supporting Claude Code, Codex, Antigravity, and DSH—spin up 2D/3D templates, swap AI art, auto-playtest, and export to web or <4MB WeChat mini-games."
+    }
+  },
+  {
+    "id": "little-prince-3d-ai-workflow",
+    "category": "tutorial",
+    "categoryLabel": "3D 工作流",
+    "title": "用 AI 工作流从零打造《小王子》3D 互动探索游戏",
+    "description": "一步步拆解如何结合 Opus、Tripo、Blender 与 Unity 搭建可互动的《小王子》3D 探索游戏，涵盖 3D 资产生成、场景整合与完整 AI 辅助开发工作流。",
+    "source": "X",
+    "author": "@Saccc_c",
+    "url": "https://x.com/saccc_c/status/2110694725640474759",
+    "image": "",
+    "preview": "guide",
+    "en": {
+      "title": "Build a 3D 'The Little Prince' Game with AI Workflow",
+      "categoryLabel": "3D Workflow",
+      "description": "Step-by-step AI workflow tutorial for building an interactive 3D The Little Prince exploration game using Opus, Tripo, Blender, and Unity."
     }
   }
 ]
