@@ -799,6 +799,12 @@ function createAppCard(app) {
 
 const STATIC_TOOL_PREVIEW_TICK = 1.6;
 
+function parseGitHubRepo(url) {
+  const m = String(url || '').match(/^https?:\/\/(?:www\.)?github\.com\/([^/]+)\/([^/?#]+)/i);
+  if (!m) return null;
+  return { owner: m[1], repo: m[2].replace(/\.git$/i, '') };
+}
+
 function formatStars(count) {
   if (typeof count !== 'number' || !Number.isFinite(count) || count < 0) return '';
   if (count >= 1000) {
@@ -809,17 +815,19 @@ function formatStars(count) {
 
 function createResourceCard(item) {
   const card = document.createElement('a');
-  card.className = 'app-card ceramic-surface resource-card';
+  const isTutorial = item.category === 'tutorial';
+  const useCompactTool = !isTutorial && !item.image;
+  card.className = `app-card ceramic-surface resource-card${useCompactTool ? ' resource-card--compact' : ''}`;
   card.href = item.url || '#';
   card.target = '_blank';
   card.rel = 'noreferrer';
 
-  const title = escapeHtml(appField(item, 'title'));
+  const rawTitle = appField(item, 'title');
+  const title = escapeHtml(rawTitle);
   const catLabel = escapeHtml(appField(item, 'categoryLabel'));
   const desc = escapeHtml(appField(item, 'description'));
   const source = escapeHtml(item.source || '');
   const author = escapeHtml(item.author || '');
-  const isTutorial = item.category === 'tutorial';
   const starText = !isTutorial ? formatStars(item.stars) : '';
   const exactStars = starText ? item.stars.toLocaleString('en-US') : '';
   const starsBadge = starText
@@ -828,10 +836,38 @@ function createResourceCard(item) {
   const metaLeft = starText && item.source === 'GitHub'
     ? author || source
     : [source, author].filter(Boolean).join(' · ');
-  const typePill = isTutorial ? 'GUIDE' : 'TOOL';
   const ctaText = escapeHtml(isTutorial ? t('tutorialCta') : t('toolCta'));
-  const sourceBadge = source ? `<span class="resource-source-badge">${escapeHtml(item.source.toUpperCase())}</span>` : '';
 
+  if (useCompactTool) {
+    const gh = parseGitHubRepo(item.url);
+    const avatarUrl = gh ? `https://github.com/${encodeURIComponent(gh.owner)}.png?size=96` : '';
+    const initial = (rawTitle.trim()[0] || '?').toUpperCase();
+    card.innerHTML = `
+      <div class="tool-card-top">
+        <span class="tool-avatar" aria-hidden="true">
+          <span class="tool-avatar-fallback">${escapeHtml(initial)}</span>
+          ${avatarUrl ? `<img src="${escapeHtml(avatarUrl)}" alt="" loading="lazy" decoding="async" onerror="this.remove()" />` : ''}
+        </span>
+        <div class="tool-card-identity">
+          <h3 class="app-card-title">${title}</h3>
+          <span class="app-card-cat">${catLabel}</span>
+        </div>
+      </div>
+      <p class="app-card-desc tool-card-desc">${desc}</p>
+      <div class="app-card-foot">
+        <span class="resource-meta-group">
+          ${starsBadge}
+          <span class="resource-meta">${metaLeft}</span>
+        </span>
+        <span class="app-card-cta">${ctaText}</span>
+      </div>
+    `;
+    card.addEventListener('click', () => playClick(740));
+    return card;
+  }
+
+  const typePill = isTutorial ? 'GUIDE' : 'TOOL';
+  const sourceBadge = source ? `<span class="resource-source-badge">${escapeHtml(item.source.toUpperCase())}</span>` : '';
   const stageMedia = item.image
     ? `<img src="${escapeHtml(item.image)}" alt="${title}" loading="lazy" />`
     : `<canvas width="320" height="200" aria-hidden="true"></canvas>`;
